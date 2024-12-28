@@ -23,6 +23,8 @@ CREATE TABLE UserCompletion (
     completed BOOL NOT NULL,
     creation_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     notes TEXT
+    FOREIGN KEY (challenge_id) REFERENCES FitnessChallenge(challenge_id),
+    FOREIGN KEY (user_id) REFERENCES User(user_id)
 );
 `;
 

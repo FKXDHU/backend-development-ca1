@@ -4,7 +4,7 @@ module.exports.readAllUser = (req,res) =>{
     const callback = (error,results) =>{
         if(error){
             console.error("Error readAllUser:", error)
-            res.status.json(error)
+            res.status(500).json(error)
         }else res.status(200).json(results)
     }
     model.selectAll(callback)

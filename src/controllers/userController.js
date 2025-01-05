@@ -33,7 +33,7 @@ module.exports.validate = (req,res,next) =>{
 module.exports.createNewUser = (req,res,next) =>{
     const data = {
         username: req.body.username,
-        skillpoints : 1
+        skillpoints : 0
     }
     const callback = (error,results) =>{
         if(error){
@@ -47,7 +47,7 @@ module.exports.createNewUser = (req,res,next) =>{
     model.insertSingle(data,callback)
 }
 
-module.exports.readUserById = (req,res) => {
+module.exports.readUserById = (req,res) => {``
     let userId = req.userId
     if(!userId){
         userId = req.params.id

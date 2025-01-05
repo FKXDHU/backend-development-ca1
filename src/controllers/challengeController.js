@@ -91,7 +91,7 @@ module.exports.readChallengeById = (req,res) =>{
         }else{
             if(results.length == 0){
                 res.status(404).json({message: "Challenge not found"})
-            }else res.status(200).json(results[0])
+            }else res.status(201).json(results[0])
         }
     }
     model.selectById(challengeId,callback)

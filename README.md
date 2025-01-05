@@ -1,251 +1,217 @@
-# Starter Repository for Assignment
-You are required to build your folder structures for your project.
+Here’s a **personalized README** for your project based on the functionalities and database structure you've described:
 
-## Database Tables 
-Below are my explanations and purposes of each database table in the Sword Adventure System.
+---
 
-## User Table
+# **Pet Adventure System**
+
+This is a gamified system where users can adopt pets, complete challenges, and earn rewards through various actions like battles and skill point accumulation. This README provides detailed instructions on how to set up, run, and interact with the application.
+
+---
+
+## **Database Tables**
+
+Below is a detailed explanation of the database tables and their purposes in the Pet Adventure System.
+
+### **User Table**
 **Columns:**
-`user_id`: Unique identifier for each user.
-`username`: User's chosen username.
-`skillpoints`: Total skillpoints earned by the user.
-The `User` table stores information about each user participating in the gamified Sword Adventure System.
+- `user_id`: Unique identifier for each user.
+- `username`: User's chosen username.
+- `skillpoints`: Total skillpoints earned by the user.
 
-## Weapons Table
+The `User` table stores information about each user participating in the system.
+
+---
+
+### **Pets Table**
 **Columns:**
-`weapon_id`: Unique identifier for each sword.
-`user_id`: References the User table, linking the sword to its owner.
-`weapon_name`: Name of the sword.
-`level`: Sword's current level.
-`success_rate`: Current success rate for upgrades.
-`upgrade_cost`: Cost required for the next upgrade.
-The `Weapons table` tracks swords owned by users and their attributes.
+- `pet_id`: Unique identifier for each pet.
+- `user_id`: References the `User` table, linking the pet to its owner.
+- `breed`: Breed of the pet (e.g., Dog, Cat).
+- `rarity`: Rarity level of the pet (e.g., Common, Rare).
+- `level`: Current level of the pet.
+- `experience`: Experience points earned by the pet.
+- `energy`: Current energy level.
+- `hunger`: Current hunger level.
+- `happiness`: Current happiness level.
 
-## NPCs Table
+The `Pets` table tracks the pets owned by users and their attributes.
+
+---
+
+### **Challenges Table**
 **Columns:**
-`npc_id`: Unique identifier for each NPC.
-`name`: Name of the NPC (e.g., Goblin, Orc).
-`level`: NPC's level.
-`description`: Description of the NPC.
-The `NPCs` table defines non-playable characters encountered in battles.
+- `challenge_id`: Unique identifier for each challenge.
+- `description`: Details of the challenge.
+- `skillpoints`: Skillpoints awarded for completing the challenge.
 
-## Quests Table
+The `Challenges` table defines activities that users can undertake to earn rewards.
+
+---
+
+### **Completions Table**
 **Columns:**
-`quest_id`: Unique identifier for each quest.
-`name`: Quest's title.
-`description`: Description of the quest.
-`npc_id`: References the NPC involved in the quest.
-`reward_skillpoints`: Skillpoints earned upon quest completion.
-`reward_item`: Item rewarded upon quest completion.
-The `Quests` table defines quests that users can undertake, each offering skillpoints or items as rewards.
+- `completion_id`: Unique identifier for each challenge completion.
+- `challenge_id`: References the `Challenges` table.
+- `user_id`: References the `User` table.
+- `completed`: Boolean indicating whether the challenge was completed.
+- `creation_date`: Date of completion.
+- `notes`: Additional notes about the completion.
 
-## UserQuests Table
+The `Completions` table tracks challenges completed by users.
+
+---
+
+### **Gear Table**
 **Columns:**
-`userquest_id`: Unique identifier for each user-quest relationship.
-`user_id`: References the User table.
-`quest_id`: References the Quests table.
-`completed`: Boolean indicating if the quest is completed.
-The `UserQuests` table tracks quests completed by each user.
+- `gear_id`: Unique identifier for each gear item.
+- `type`: Type of the gear (e.g., Armor, Accessory).
+- `stat_boost`: Boosts provided by the gear.
+- `rarity`: Rarity level of the gear.
+- `equipped_to`: References the `Pets` table if the gear is currently equipped to a pet.
 
-## Inventory Table
-**Columns:**
-`inventory_id`: Unique identifier for each inventory entry.
-`user_id`: References the User table.
-`item_name`: Name of the item (e.g., Potion).
-`item_effect`: Effect of the item (e.g., +10% success rate).
-`quantity`: Number of items owned.
-The `Inventory` table tracks the items owned by users and their attributes.
+The `Gear` table tracks items that can be equipped to pets for bonuses.
 
+---
 
+## **Usage**
 
-## Usage 
+### **1. Register a New User**
+Registering creates a new user with a unique username.
 
-1. Register a New User
-This is to create a new user with a unique username. Registration ensures a personalized experience and the ability to save progress.
+### **2. Adopt a Pet**
+Adopt a pet with a specific breed and rarity. Pets can gain experience, level up, and participate in battles.
 
-2. Create and Upgrade Swords
-Create a Sword: Create a sword with a unique name.
-Upgrade a Sword: Use skillpoints earned from quests or battles to upgrade your sword's level and attributes.
+### **3. Complete Challenges**
+Users can participate in challenges to earn skill points and improve their rankings.
 
-3. Go on a Quest
-Complete the Quest: Successfully defeat the NPC to complete the quest and earn rewards such as skillpoints or items.
+### **4. Equip Gear to Pets**
+Users can purchase and equip gear to their pets to improve attributes like strength and agility.
 
-4. Use Inventory Items
-Use potions to boost your sword's upgrade success rate or prepare for battles.
+### **5. Participate in Battles**
+Pets can battle each other to earn experience points. Winners are awarded XP based on their performance.
 
-5. Check the Leaderboard
-Check the leaderboard to view the top-ranked players based on their skillpoints and sword levels.
+---
 
-## Syntax & Body
+## **Syntax & API Endpoints**
 
-**POST /users**
-http://localhost:3000/users
-# Request Body:
-```
-{
-"username": "socuser321"
-}
-```
-**GET /users**
-http://localhost:3000/users
-# Request Body:
-```
-None
-```
-**PUT /users/{user_id}**
-http://localhost:3000/users/1
+### **User Endpoints**
+- **POST /users**  
+  Create a new user.  
+  Example Request Body:
+  ```json
+  {
+    "username": "petlover123"
+  }
+  ```
 
-# Request Body:
-```
-{
-"username": "superSOC",
-"skillpoints": 100
-}
-```
-**POST /challenges**
-http://localhost:3000/challenges
+- **GET /users/:id**  
+  Retrieve details of a specific user.
 
-# Request Body:
-```
-{
-"challenge": "Complete 2.4km within 15 minutes",
-"user_id": 1
-"skillpoints": 50
-}
-```
-**GET /challenges**
-http://localhost:3000/challenges
+- **PUT /users/:id**  
+  Update user information.  
+  Example Request Body:
+  ```json
+  {
+    "username": "newName",
+    "skillpoints": 100
+  }
+  ```
 
-# Request Body:
-```
-None
-```
-**PUT /challenges/{challenge_id}**
-http://localhost:3000/challenges/1
+---
 
-# Request Body:
-```
-{
-"user_id": 1
-"challenge": “Complete 2.4km within 12 minutes”
-"skillpoints": 75
-}
-```
-**DELETE /challenges/{challenge_id}**
-http://localhost:3000/challenges/1
-# Request Body:
-```
-None
-```
+### **Pet Endpoints**
+- **POST /pets/:id**  
+  Adopt a new pet.
 
-**POST /challenges/{challenge_id}/**
-http://localhost:3000/challenges/1
-# Request Body:
-```
-{
-"user_id": 1,
-"completed": true,
-"creation_date": "2024-11-30",
-"notes": "A fitter me!"
-}
-```
+- **GET /pets/:user_id**  
+  Retrieve all pets owned by a user.
 
-**GET /challenges/{challenge_id}/**
-http://localhost:3000/challenges/1
-# Request Body:
-```
-None
-```
-**POST /sword**
-http://localhost:3000/sword
-# Request Body:
-```
-{
-  "user_id": 1,
-  "weapon_name": "Excalibur"
-}
+- **PUT /pets/:pet_id/levelup**  
+  Level up a pet.
 
-```
+- **POST /pets/battle**  
+  Example Request Body:
+  ```json
+  {
+    "pet1Id": 1,
+    "pet2Id": 2
+  }
+  ```
 
-**GET /sword/user/:user_id**
-http://localhost:3000/sword/user/1
-# Request Body:
-```
-None
-```
+---
 
-**PUT /sword/:weapon_id/upgrade**
-http://localhost:3000/sword/1/upgrade
-# Request Body:
-```
-{
-  "user_id": 1,
-  "boost": 10
-}
+### **Challenge Endpoints**
+- **POST /challenges**  
+  Create a new challenge.  
+  Example Request Body:
+  ```json
+  {
+    "description": "Walk 5km",
+    "skillpoints": 50
+  }
+  ```
 
-```
+- **GET /challenges/:id**  
+  Retrieve challenge details.
 
-**PUT /sword/:weapon_id/rename**
-http://localhost:3000/sword/1/rename
-# Request Body:
-```
-{
-  "weapon_name": "Goblin Slayer"
-}
+- **POST /challenges/:id/completion**  
+  Mark a challenge as completed.  
+  Example Request Body:
+  ```json
+  {
+    "user_id": 1,
+    "creation_date": "2025-01-01",
+    "completed": true,
+    "notes": "Finished the challenge!"
+  }
+  ```
 
-```
+---
 
-**GET /sword/storyline/quests**
-http://localhost:3000/sword/storyline/quests
-# Request Body:
-```
-None
-```
+### **Gear Endpoints**
+- **GET /gear**  
+  View available gear in the marketplace.
 
-**POST /sword/battle/goblin**
-http://localhost:3000/sword/battle/goblin
-# Request Body:
-```
-{
-  "user_id": 1,
-  "weapon_id": 1
-}
+- **POST /gear/purchase**  
+  Purchase gear for a pet.  
+  Example Request Body:
+  ```json
+  {
+    "user_id": 1,
+    "pet_id": 3,
+    "gear_id": 5
+  }
+  ```
 
-```
+---
 
-**POST /sword/battle/orc**
-http://localhost:3000/sword/battle/orc
-# Request Body:
-```
-{
-  "user_id": 1,
-  "weapon_id": 1
-}
+## **Installation**
 
-```
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd <repository-folder>
+   ```
 
-**POST /sword/storyline/battle/dragon**
-http://localhost:3000/sword/storyline/battle/dragon
-# Request Body:
-```
-{
-  "user_id": 1,
-  "weapon_id": 1
-}
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-```
-**GET /sword/leaderboard**
-http://localhost:3000/sword/leaderboard
-# Request Body:
-```
-None
-```
-**POST /sword/potion/use**
-http://localhost:3000/sword/potion/use
-# Request Body:
-```
-{
-  "user_id": 1
-}
+3. Set up the environment variables:
+   ```env
+   DB_HOST=<your-database-host>
+   DB_USER=<your-database-username>
+   DB_PASSWORD=<your-database-password>
+   DB_NAME=<your-database-name>
+   ```
 
-```
+4. Import the database schema:
+   ```bash
+   mysql -u <username> -p <database-name> < schema.sql
+   ```
+
+5. Run the application:
+   ```bash
+   npm start
+   ```
